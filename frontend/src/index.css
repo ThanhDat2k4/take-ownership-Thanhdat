@@ -1,0 +1,41 @@
+:root {
+  --color-primary: #06D6A0;
+  --color-secondary: #FFC145;
+  --color-tertiary: #F78C6B;
+  --color-info: #118AB2;
+  --color-highlight: #EF476F;
+  --color-midnight: #073B4C;
+  --color-sea-mist: #CDD8DB;
+  --color-bg: #F0F4F5;
+  --color-panel: #ffffff;
+
+  font-family: 'Instrument Sans', sans-serif;
+  color: var(--color-midnight);
+  background-color: var(--color-bg);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-midnight);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 700;
+  color: var(--color-midnight);
+}
+
+code, .mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.accent {
+  font-family: 'Instrument Serif', serif;
+}
