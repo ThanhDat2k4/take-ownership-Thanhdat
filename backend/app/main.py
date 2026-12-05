@@ -29,8 +29,10 @@ app.mount("/static", StaticFiles(directory=str(_seed_dir)), name="static")
 
 from .routers import products as products_router
 from .routers import orders as orders_router
+from .routers import admin as admin_router
 app.include_router(products_router.router, prefix="/api")
 app.include_router(orders_router.router, prefix="/api")
+app.include_router(admin_router.router, prefix="/api")
 
 
 @app.get("/api/health")
