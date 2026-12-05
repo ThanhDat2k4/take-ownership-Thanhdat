@@ -1,21 +1,18 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-
-function Home() {
-  return (
-    <main style={{ padding: '2rem' }}>
-      <h1>Take Ownership</h1>
-      <p className="accent" style={{ marginTop: '0.5rem', fontSize: '1.1rem' }}>
-        Thiết bị đã qua sử dụng, chất lượng kiểm chứng.
-      </p>
-    </main>
-  )
-}
+import { useState } from 'react'
+import Header from './components/Header'
+import Home from './pages/Home'
 
 export default function App() {
+  // cartCount will be wired properly in Phase 3 (cart)
+  const [cartCount] = useState(0)
+
   return (
     <BrowserRouter>
+      <Header cartCount={cartCount} />
       <Routes>
         <Route path="/" element={<Home />} />
+        {/* Phase 3+: product detail, cart, checkout, admin */}
       </Routes>
     </BrowserRouter>
   )
