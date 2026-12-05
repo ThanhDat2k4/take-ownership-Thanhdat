@@ -27,10 +27,9 @@ app.add_middleware(
 _seed_dir = Path(__file__).parent.parent.parent / "seed"
 app.mount("/static", StaticFiles(directory=str(_seed_dir)), name="static")
 
-# Routers will be added in Phase 2
-# from .routers import products, orders
-# app.include_router(products.router, prefix="/api")
-# app.include_router(orders.router, prefix="/api")
+from .routers import products as products_router
+app.include_router(products_router.router, prefix="/api")
+
 
 @app.get("/api/health")
 def health():
