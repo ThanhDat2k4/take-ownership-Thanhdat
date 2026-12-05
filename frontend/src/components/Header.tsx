@@ -52,7 +52,10 @@ export default function Header({ cartCount = 0 }: Props) {
             </span>
           )}
         </Link>
-        <Link to="/admin/products" style={{ color: '#CDD8DB', textDecoration: 'none', fontSize: '0.9rem' }}>
+        <Link to="/orders/lookup" style={{ color: '#CDD8DB', textDecoration: 'none', fontSize: '0.9rem' }}>
+          Track order
+        </Link>
+        <Link to="/admin" style={{ color: '#CDD8DB', textDecoration: 'none', fontSize: '0.9rem' }}>
           Admin
         </Link>
       </nav>
