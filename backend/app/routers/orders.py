@@ -197,3 +197,29 @@ def _build_order_out(order_row, lines: list[dict]) -> dict:
         'created_at': str(created) if created else None,
         'lines': lines,
     }
+
+
+@router.get("/lookup")
+def lookup_by_phone(phone: str):
+    """Return all orders for a given phone number."""
+    with engine.connect() as conn:
+        order_rows = conn.execute(
+            select(orders_table)
+            .where(orders_table.c.customer_phone == phone.strip())
+            .order_by(orders_table.c.created_at.desc())
+        ).fetchall()
+        result = []
+        for o in order_rows:
+            line_rows = conn.execute(
+                select(lines_table, products_table.c.name.label('product_name'))
+                .join(products_table, lines_table.c.product_id == products_table.c.id)
+                .where(lines_table.c.order_id == o.id)
+            ).fetchall()
+            result.append({
+                **_build_order_out(o, [
+                    {'product_id': r.product_id, 'product_name': r.product_name,
+                     'quantity': r.quantity, 'unit_price': r.unit_price}
+                    for r in line_rows
+                ])
+            })
+    return result
