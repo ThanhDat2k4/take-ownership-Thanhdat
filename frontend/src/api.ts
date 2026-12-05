@@ -80,3 +80,18 @@ export function imageUrl(photo: string | null): string {
   if (!photo) return '/placeholder.svg'
   return `/static/${photo}`
 }
+
+// ── Orders ────────────────────────────────────────────────────────────────────
+
+export interface OrderLineIn {
+  product_id: string
+  quantity: number
+}
+
+export interface OrderIn {
+  customer_name: string
+  customer_phone: string
+  customer_email: string
+  customer_address: string
+  items: OrderLineIn[]
+}
