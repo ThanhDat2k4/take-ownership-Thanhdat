@@ -6,11 +6,12 @@
   "scripts": {
     "dev": "concurrently \"uv run uvicorn backend.app.main:app --reload --port 8000\" \"npm run dev --workspace=frontend\"",
     "seed": "uv run python backend/seed.py",
-    "test": "npm run test --workspace=frontend && uv run pytest backend/tests && npx playwright test",
+    "test": "npm run test --workspace=frontend && uv run pytest backend/tests && npx playwright test --config=e2e/playwright.config.ts",
     "postinstall": "uv sync"
   },
   "devDependencies": {
     "concurrently": "^9.0.0",
-    "@playwright/test": "^1.48.0"
+    "@playwright/test": "^1.48.0",
+    "cross-env": "^7.0.3"
   }
 }
